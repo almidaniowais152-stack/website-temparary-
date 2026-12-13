@@ -9,28 +9,91 @@
 <body data-base="../">
 
 <header>
-  <h1><a href="../home.html" style="text-decoration:none">☪ Muslim Youth Hub</a></h1>
+    <h1>
+        <a href="../home.html" style="text-decoration:none">
+            ☪ Muslim Youth Hub
+        </a>
+    </h1>
 </header>
+
 <nav id="nav"></nav>
 
 <main>
+
 <h1>🧠 Quiz Zone</h1>
-<div class="card quiz" data-id="ark" data-points="10">
-  <h2>Who built the Ark?</h2>
-  <button class="answer">Prophet Musa (AS)</button>
-  <button class="answer" data-correct="true">Prophet Nuh (AS)</button>
-  <button class="answer">Prophet Ibrahim (AS)</button>
+
+<div class="card">
+
+    <h2 id="question"></h2>
+
+    <div id="answers"></div>
+
 </div>
-<div class="card quiz" data-id="pillars" data-points="10">
-  <h2>How many daily prayers are there?</h2>
-  <button class="answer">3</button>
-  <button class="answer">4</button>
-  <button class="answer" data-correct="true">5</button>
-</div>
+
 </main>
 
-<footer><p>Building Strong Muslims For Tomorrow 🌙</p></footer>
+<footer>
+    <p>Building Strong Muslims For Tomorrow 🌙</p>
+</footer>
 
 <script src="../script.js"></script>
+<script src="../quiz-data.js"></script>
+
+<script>
+
+const random =
+islamQuestions[
+    Math.floor(
+        Math.random() * islamQuestions.length
+    )
+];
+
+document.getElementById("question").innerText =
+random.question;
+
+const answers =
+document.getElementById("answers");
+
+random.answers.forEach((answer,index)=>{
+
+    const btn =
+    document.createElement("button");
+
+    btn.className = "answer";
+
+    btn.innerText = answer;
+
+    btn.onclick = ()=>{
+
+        if(index === random.correct){
+
+            awardOnce(
+                "quiz-" + random.question,
+                10,
+                "✅ Correct! +10 Points"
+            );
+
+        }else{
+
+            alert(
+                "❌ Wrong Answer"
+            );
+
+        }
+
+        setTimeout(()=>{
+
+            location.reload();
+
+        },500);
+
+    };
+
+    answers.appendChild(btn);
+
+});
+
+</script>
+
 </body>
 </html>

@@ -191,3 +191,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const loginBtn = document.getElementById("loginBtn");
   if (loginBtn) loginBtn.addEventListener("click", logout);
 });
+
+
+const selected =
+[...islamQuestions]
+.sort(() => Math.random() - 0.5)
+.slice(0,5);
