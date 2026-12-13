@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login – Muslim Youth Hub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box">
+  <h1>☪ Muslim Youth Hub</h1>
+  <input id="username" type="text" placeholder="Enter username" autocomplete="nickname" maxlength="30">
+  <button onclick="login()">Login</button>
+</div>
+
+<script src="script.js"></script>
+<script>
+  document.getElementById("username").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+</script>
+</body>
+</html>
